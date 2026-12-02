@@ -5,132 +5,333 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Calendrier de l’avent – Jeux Olympiques d’hiver</title>
 <style>
-:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
---bg:#e8f4fc;--card:#fff;--ink:#0b2a4a;--soft:#cfe6f5;--head:#0b2a4a;--gold:#f4c300;--r1:#0085c7;--r2:#f4c300;--r3:#1b1b1b;--r4:#009f3d;--r5:#df0024;--muted:#5b7893}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0a1626;--card:#12263d;--ink:#e8f4fc;--soft:#1d3a58;--head:#071120;--r3:#9fb3c8;--muted:#8fb0cc}}
-:root[data-theme="dark"]{color-scheme:dark;--bg:#0a1626;--card:#12263d;--ink:#e8f4fc;--soft:#1d3a58;--head:#071120;--r3:#9fb3c8;--muted:#8fb0cc}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
-*,*::before,*::after{box-sizing:inherit}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
-header{background:var(--head);color:#fff;text-align:center;padding:22px 16px 26px}
-.rings{display:flex;justify-content:center;gap:0;margin-bottom:10px}
-.rings i{width:30px;height:30px;border:4px solid;border-radius:50%;margin:0 -3px;display:block}
-h1{margin:0;font-size:clamp(24px,5vw,44px);letter-spacing:.5px}
-.sub{color:var(--gold);font-weight:700;font-size:clamp(14px,2.6vw,22px);margin:6px 0 4px}
-.date{font-size:14px;opacity:.85}
+:root{--bg:#e8f4fc;--card:#fff;--ink:#0b2a4a;--soft:#cfe6f5;--head:#0b2a4a;--gold:#f4c300;--muted:#5b7893}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+
+/* En-tête */
+header{position:relative;overflow:hidden;isolation:isolate;text-align:center;color:#12385d;
+  background:linear-gradient(180deg,#73c9f4 0%,#bdeaff 72%,#fff 100%);
+  padding:calc(22px + env(safe-area-inset-top,0px)) 16px 34px;border-bottom:8px solid #62a9df}
+header::before,header::after{content:"❄  ✦  ❄  ✧  ❄";position:absolute;color:rgba(255,255,255,.6);
+  font-size:28px;letter-spacing:16px;white-space:nowrap;pointer-events:none;z-index:-1}
+header::before{top:12px;left:-20px;transform:rotate(-12deg)}
+header::after{bottom:8px;right:-20px;transform:rotate(12deg)}
+.rings{display:flex;justify-content:center;margin-bottom:8px}
+h1{margin:0;font-size:clamp(24px,5vw,44px);font-weight:900;text-transform:uppercase;letter-spacing:.02em;text-shadow:0 2px 0 rgba(255,255,255,.55)}
+.sub{color:#c96a00;font-weight:900;font-size:clamp(14px,2.6vw,22px);margin:6px 0;text-shadow:0 1px 0 #fff}
+.date{font-size:14px;font-weight:700}
+
+/* Grille */
 main{max-width:1000px;margin:0 auto;padding:18px 14px 28px}
-.bar{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;background:var(--soft);padding:10px;border-radius:12px;margin-bottom:16px;font-size:14px}
-.bar[hidden]{display:none}
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
 @media(min-width:640px){.grid{grid-template-columns:repeat(3,1fr);gap:18px}}
-.case{position:relative;background:var(--card);border:3px solid var(--c);border-radius:18px;padding:10px;display:flex;align-items:center;gap:10px;cursor:pointer;font:inherit;color:inherit;text-align:left;min-height:104px;box-shadow:0 4px 0 var(--soft)}
+.case{position:relative;display:flex;align-items:center;justify-content:center;min-height:100px;padding:12px;
+  background:var(--card);border:3px solid var(--c);border-radius:18px;box-shadow:0 4px 0 var(--soft);
+
+font:inherit;color:inherit;cursor:pointer}
 .case:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-.num{flex:none;width:52px;height:52px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font-weight:800;font-size:24px}
-.case:nth-child(5n+2) .num{color:#0b2a4a}
-.ico{width:64px;height:64px;margin-left:auto;background:var(--bg);border-radius:50%;padding:8px;color:var(--ink);flex:none}
-.name{position:absolute;left:0;right:0;bottom:6px;text-align:center;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.3px}
-.case{padding-bottom:26px}
-.case.locked{opacity:.55}
-.case.today{animation:pulse 1.8s infinite;opacity:1}
-.case .tag{position:absolute;top:-10px;right:10px;background:var(--r5);color:#fff;font-size:11px;font-weight:700;padding:2px 8px;border-radius:10px}
-.case .ok{position:absolute;top:6px;right:8px;color:var(--r4);font-weight:800}
-@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(244,195,0,.7)}50%{box-shadow:0 0 0 9px rgba(244,195,0,0)}}
+.num{display:grid;place-items:center;width:60px;height:60px;border-radius:50%;background:var(--c);color:#fff;font-size:28px;font-weight:800}
+.case.locked{opacity:.5}
+.case.today{animation:pulse 1.8s infinite}
+.tag{position:absolute;top:-10px;right:8px;background:#df0024;color:#fff;font-size:11px;font-weight:700;padding:3px 8px;border-radius:12px}
+.ok{position:absolute;top:7px;right:8px;color:#009f3d;font-weight:900}
+.lock{position:absolute;top:6px;right:8px;font-size:16px}
+@keyframes pulse{50%{box-shadow:0 0 0 8px rgba(244,195,0,.27)}}
 @media(prefers-reduced-motion:reduce){.case.today{animation:none}}
-.modal{position:fixed;inset:0;background:rgba(5,15,30,.65);display:grid;place-items:center;padding:16px;z-index:20}
+
+/* Fenêtre */
+.modal{position:fixed;inset:0;z-index:5;display:grid;place-items:center;padding:12px;overflow:auto;background:rgba(5,16,31,.7)}
 .modal[hidden]{display:none}
-.panel{background:var(--card);border-radius:22px;max-width:440px;width:100%;padding:26px 22px;text-align:center;border-top:8px solid var(--c)}
-.panel .ico{margin:0 auto 8px;width:92px;height:92px}
-.panel h2{margin:4px 0 2px;font-size:24px}
-.panel .day{color:var(--muted);font-weight:700;font-size:14px}
-.panel p{font-size:20px;line-height:1.4;margin:14px 0;white-space:pre-wrap}
-.guess{width:100%;font:inherit;font-size:18px;padding:12px;border-radius:12px;border:2px solid var(--soft);background:var(--bg);color:var(--ink);margin:8px 0}
-.feedback{font-weight:800;min-height:1.5em;margin:8px 0}
-.level{display:inline-block;padding:6px 12px;border-radius:999px;color:#fff;font-weight:800;margin:8px}
-.level.yellow{color:#102a44}
-.panel .ico svg{width:100%;height:100%}
-textarea{width:100%;min-height:110px;font:inherit;font-size:16px;padding:10px;border-radius:10px;border:2px solid var(--soft);background:var(--bg);color:var(--ink)}
-button.b{font:inherit;font-weight:700;border:0;border-radius:12px;padding:10px 18px;background:var(--r1);color:#fff;cursor:pointer;margin:4px}
-button.b.alt{background:var(--soft);color:var(--ink)}
-.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--head);color:#fff;padding:12px 18px;border-radius:14px;font-size:15px;max-width:90%;text-align:center;z-index:30}
-.toast[hidden]{display:none}
+.panel{width:100%;max-width:560px;max-height:95vh;overflow:auto;padding:20px;text-align:center;background:var(--card);border-radius:22px;border-top:8px solid var(--c)}
+.panel h2{margin:4px 0 8px;font-size:26px}
+.panel p{font-size:18px;line-height:1.4;margin:12px 0}
+.day{color:var(--muted);font-weight:700;font-size:14px}
+
+/* Photo à dévoiler : un masque noir de 12 tuiles qui disparaissent au fil des clics */
+.photo-box{position:relative;overflow:hidden;margin:12px auto 8px;background:#101010;border-radius:14px;line-height:0;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent}
+.photo-box:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.photo-box img{display:block;width:100%;height:auto}
+.mask{position:absolute;inset:0;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(3,1fr)}
+.mask i{background:#101010;box-shadow:0 0 0 1px #101010;transition:opacity .45s ease}
+.mask i.off{opacity:0}
+.tap{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);padding:7px 14px;font-size:13px;font-weight:700;line-height:1.2;color:#fff;background:rgba(0,0,0,.7);border:1px solid rgba(255,255,255,.5);border-radius:20px;pointer-events:none;white-space:nowrap}
+.photo-box.full .tap{display:none}
+.photo-box .placeholder{display:none;padding:40px 12px;color:#fff;line-height:1.4}
+.photo-box.error .placeholder{display:block}
+.counter{margin:2px 0 6px;font-size:14px;font-weight:700;color:var(--muted)}
+.answer-zone{margin-top:14px;padding-top:14px;border-top:2px dashed var(--soft)}
+.b.big{display:block;width:100%;margin:6px 0;padding:14px 18px;font-size:18px;background:#009f3d}
+.guess{width:100%;margin:8px 0;padding:12px;font:inherit;font-size:18px;border:2px solid var(--soft);border-radius:12px;background:var(--bg);color:var(--ink)}
+.feedback{min-height:1.5em;margin:8px;font-weight:700}
+.b{margin:4px;padding:10px 18px;font:inherit;font-weight:700;color:#fff;background:#0085c7;border:0;border-radius:12px;cursor:pointer}
+.b.alt{background:var(--soft);color:var(--ink)}
+.b:disabled{opacity:.5;cursor:default}
 footer{text-align:center;color:var(--muted);font-size:13px;padding:0 14px 24px}
+.toast{position:fixed;left:50%;bottom:calc(15px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:10;max-width:90%;padding:12px;text-align:center;color:#fff;background:var(--head);border-radius:12px}
+.toast[hidden]{display:none}
 </style>
 </head>
 <body>
 <header>
-  <div class="rings"><i style="color:#0085c7"></i><i style="color:#f4c300"></i><i style="color:#fff"></i><i style="color:#009f3d"></i><i style="color:#df0024"></i></div>
-  <h1>Calendrier de l’avent</h1>
-  <div class="sub">Jeux Olympiques d’hiver</div>
-  <div class="date" id="today"></div>
-</header>
-<main>
-  <div class="bar" id="bar" hidden>
-    <span><strong>Mode organisateur</strong> – seul vous voyez cette barre.</span>
-    <label><input type="checkbox" id="prev"> Aperçu : ouvrir toutes les cases</label>
+  <div class="rings" aria-label="Anneaux olympiques">
+    <svg role="img" viewBox="0 0 300 135" xmlns="http://www.w3.org/2000/svg" style="width:min(220px,55vw);height:auto;overflow:visible">
+      <g fill="none" stroke-width="8">
+        <circle cx="70" cy="43" r="39" stroke="#0085C8"/><circle cx="150" cy="43" r="39" stroke="#000"/><circle cx="230" cy="43" r="39" stroke="#EE334E"/>
+        <circle cx="110" cy="88" r="39" stroke="#FCB131"/><circle cx="190" cy="88" r="39" stroke="#00A651"/>
+      </g>
+    </svg>
   </div>
-  <div class="grid" id="grid"></div>
-</main>
-<footer>Une case s’ouvre uniquement le jour J. Devine le sport, puis relève le défi !</footer>
+  <h1>Calendrier de l’avent</h1>
+  <div class="sub">❄ Jeux Olympiques d’hiver ❄</div>
+  <div class="date" id="today">Du 1er au 18 décembre · un sport et un défi à découvrir !</div>
+</header>
+<main><div class="grid" id="grid"></div></main>
+<footer>Ouvre ta case, devine le sport et relève le défi mystère !</footer>
 <div class="modal" id="modal" hidden><div class="panel" id="panel" role="dialog" aria-modal="true"></div></div>
 <div class="toast" id="toast" hidden></div>
 
-<script type="application/json" id="data">{"year": 2026, "month": 12, "activeDays": [1, 3, 4, 7, 8, 10, 11, 14, 15, 17, 18], "tasks": {"1": "Fais 10 squats, tranquillement et en gardant le dos droit.", "3": "Fais 10 montées de genoux de chaque côté.", "4": "Tiens en équilibre sur un pied pendant 15 secondes, puis change de pied.", "7": "Fais 15 secondes de jumping jacks (ou ouvre et ferme doucement les bras et les jambes).", "8": "Fais 8 petits sauts sur place, avec une réception douce.", "10": "Fais 20 secondes de ski de fond sur place : bras et jambes opposés.", "11": "Fais 10 petits bonds de patineur d’un côté à l’autre.", "14": "Fais 10 montées de genoux, puis 5 squats.", "15": "Cours sur place pendant 20 secondes.", "17": "Fais 10 petits sauts latéraux en slalom.", "18": "Fais 15 secondes de mountain climbers lents (ou marche en planche)."}}</script>
+<!-- DONNÉES : une entrée par jour (day, sport, challenge, image) -->
+<script type="application/json" id="data">{
+ "year": 2026,
+ "month": 12,
+ "entries": [
+  {
+   "day": 1,
+   "sport": "Ski alpin",
+   "answers": [
+    "alpin",
+    "descente"
+   ],
+   "challenge": "Fais 10 squats en contrôlant bien tes mouvements.",
+   "image": "images/jour-01.jpg"
+  },
+  {
+   "day": 3,
+   "sport": "Curling",
+   "answers": [],
+   "challenge": "Fais 10 pas en glissant doucement sur place, puis mime un lancer de pierre.",
+   "image": "images/jour-03.jpg"
+  },
+  {
+   "day": 4,
+   "sport": "Patinage artistique",
+   "answers": [
+    "artistique",
+    "patinage"
+   ],
+   "challenge": "Tourne doucement sur toi-même une fois, puis tiens une pose de patineur 5 secondes. Répète 3 fois.",
+   "image": "images/jour-04.jpg"
+  },
+  {
+   "day": 7,
+   "sport": "Hockey sur glace",
+   "answers": [
+    "hockey"
+   ],
+   "challenge": "Fais 10 petits pas rapides sur place et mime 5 tirs avec une crosse imaginaire.",
+   "image": "images/jour-07.jpg"
+  },
+  {
+   "day": 8,
+   "sport": "Bobsleigh",
+   "answers": [
+    "bob",
+    "bobsled"
+   ],
+   "challenge": "En équipe ou seul, tiens la position de départ accroupie 10 secondes, puis fais 5 poussées de bras.",
+   "image": "images/jour-08.jpg"
+  },
+  {
+   "day": 10,
+   "sport": "Saut à ski",
+   "answers": [
+    "saut a ski",
+    "saut"
+   ],
+   "challenge": "Fais 5 petits sauts sur place, avec une réception souple.",
+   "image": "images/jour-10.jpg"
+  },
+  {
+   "day": 11,
+   "sport": "Biathlon",
+   "answers": [],
+   "challenge": "Fais 20 secondes de course sur place, puis mime 3 fois une visée immobile (sans matériel).",
+   "image": "images/jour-11.jpg"
+  },
+  {
+   "day": 14,
+   "sport": "Ski freestyle",
+   "answers": [
+    "freestyle",
+    "ski acrobatique"
+   ],
+   "challenge": "Fais 5 sauts étoile tout doux (ou 5 grands gestes de bras et de jambes sans saut).",
+   "image": "images/jour-14.jpg"
+  },
+  {
+   "day": 15,
+   "sport": "Patinage de vitesse",
+   "answers": [
+    "short track",
+    "short-track",
+    "patinage vitesse"
+   ],
+   "challenge": "Fais 20 secondes de patineur : déplacements latéraux doux, sans sauter si tu préfères.",
+   "image": "images/jour-15.jpg"
+  },
+  {
+   "day": 17,
+   "sport": "Skeleton",
+   "answers": [],
+   "challenge": "Fais 15 secondes de gainage (sur les genoux si besoin) ou tiens la position de planche 10 secondes.",
+   "image": "images/jour-17.jpg"
+  },
+  {
+   "day": 18,
+   "sport": "Ski de bosse",
+   "answers": [
+    "ski de bosses",
+    "bosses",
+    "ski bosses"
+   ],
+   "challenge": "Fais 10 flexions légères des genoux en alternant avec de petits bonds facultatifs.",
+   "image": "images/jour-18.jpg"
+  }
+ ]
+}</script>
 
 <script>
-const DATA=JSON.parse(document.getElementById('data').textContent);
-const SP=[["Ski alpin","ski"],["Snowboard","sb"],["Hockey sur glace","hk"],["Curling","cu"],["Patinage artistique","sk"],["Bobsleigh","bo"],["Biathlon","bi"],["Luge","lu"],["Saut à ski","ju"],["Ski de fond","xc"],["Patinage de vitesse","sp"],["Ski freestyle","fr"],["Skeleton","ske"],["Combiné nordique","no"],["Short-track","st"],["Danse sur glace","da"],["Ski cross","cr"],["Ski-alpinisme","mt"]];
-const IC={
-ski:[['l',-17,-13,11,-8,2.2],['l',-16,-17,12,-12,2.2],['c',0,14,3,1],['l',0,11,-2,-2,2.5],['l',-2,-2,-5,-10,2.5],['l',-2,-2,4,-9,2.5],['l',0,8,-8,2,2],['l',0,8,8,4,2],['l',-8,2,-14,-9,1.2],['l',8,4,14,-7,1.2]],
-sb:[['l',-15,-12,15,-7,4],['c',0,14,3,1],['l',0,11,0,-1,2.5],['l',0,-1,-5,-9,2.5],['l',0,-1,6,-8,2.5],['l',0,8,-10,11,2],['l',0,8,10,5,2]],
-hk:[['l',-12,17,-7,-11,2.8],['l',-7,-11,7,-13,2.8],['e',13,-13,5,2.5,1],['l',-18,-17,18,-17,1.2]],
-cu:[['e',0,-4,12,7,1],['e',0,3,9,4,1],['l',-4,7,4,7,3],['l',-18,-14,18,-14,1.2]],
-sk:[['c',0,14,3,1],['l',0,11,0,-1,2.5],['l',0,9,-12,15,2],['l',0,9,12,14,2],['l',0,-1,0,-13,2.5],['l',0,-1,13,-7,2.5],['l',-7,-16,7,-16,2]],
-bo:[['e',0,0,17,7,1],['l',-15,-9,15,-9,2.5],['c',-4,7,3,1],['c',5,7,3,1]],
-bi:[['c',8,6,11,0],['c',8,6,7,0],['c',8,6,3,1],['l',-18,-10,3,-4,2.2],['l',-18,-13,12,-13,1.6]],
-lu:[['l',-16,-9,16,-9,1.8],['l',16,-9,19,-5,1.8],['l',-12,-4,10,-4,4],['c',13,-1,3,1],['l',-16,-9,-14,-4,1.5],['l',8,-9,8,-4,1.5]],
-ju:[['l',-19,16,3,-6,2.4],['l',3,-6,19,-9,1.4],['l',-4,10,8,13,3],['c',11,14,3,1],['l',-9,5,10,10,2]],
-xc:[['l',-17,-14,17,-14,2],['c',0,14,3,1],['l',0,11,2,-1,2.5],['l',2,-1,-6,-13,2.5],['l',2,-1,9,-12,2.5],['l',0,8,-9,3,2],['l',0,8,9,5,2],['l',-9,3,-16,-13,1.2],['l',9,5,15,-13,1.2]],
-sp:[['c',9,10,3,1],['l',7,8,-6,2,3.2],['l',-6,2,-7,-11,2.5],['l',-6,2,5,-11,2.5],['l',7,8,0,-2,2],['l',-12,-15,8,-15,2],['l',-2,-15,14,-15,2]],
-fr:[['c',0,8,3,1],['l',0,5,0,-5,2.5],['l',0,3,-9,9,2],['l',0,3,9,9,2],['l',-13,-13,13,-1,2.2],['l',-13,-1,13,-13,2.2]],
-ske:[['l',-16,-7,16,-7,3],['e',14,-1,4.5,4,1],['l',-11,-3,9,-3,4.5],['l',-12,-7,-12,-12,1.5],['l',8,-7,8,-12,1.5]],
-no:[['l',-19,16,-3,2,2.2],['l',-3,2,5,0,1.4],['c',9,7,3,1],['l',7,5,-1,-1,3],['l',-1,-1,-2,-12,2.5],['l',-1,-1,8,-11,2.5],['l',-14,-14,16,-14,2]],
-st:[['e',0,-2,17,10,0],['e',0,-2,10,4,0],['c',-8,9,3,1],['c',12,0,3,1],['l',-10,-13,2,-13,2]],
-da:[['c',-7,14,3,1],['c',7,14,3,1],['l',-7,11,-7,-2,2.5],['l',7,11,7,-2,2.5],['l',-7,8,7,8,2],['l',-7,-2,-9,-13,2.5],['l',7,-2,9,-13,2.5],['l',-14,-16,14,-16,2]],
-cr:[['l',-18,-14,18,-14,1.2],['l',-16,-2,-16,12,1.5],['l',-16,12,-9,10,1.5],['l',16,-2,16,12,1.5],['l',16,12,9,10,1.5],['c',0,12,3,1],['l',0,9,2,-1,2.5],['l',2,-1,-4,-9,2.5],['l',2,-1,8,-8,2.5],['l',0,6,-8,1,2],['l',0,6,8,4,2],['l',-8,-12,10,-10,2]],
-mt:[['p','-19,14 -6,-10 0,-3 7,-16 19,14'],['l',6,-14,10,-6,2],['l',10,-6,16,-2,2],['c',9,-1,2.5,1]]};
-function svg(k){let s='<svg viewBox="-22 -22 44 44" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">';
-for(const p of IC[k]){const t=p[0];
-if(t==='l')s+=`<line x1="${p[1]}" y1="${-p[2]}" x2="${p[3]}" y2="${-p[4]}" stroke-width="${p[5]}"/>`;
-else if(t==='c')s+=`<circle cx="${p[1]}" cy="${-p[2]}" r="${p[3]}" stroke-width="1.6" fill="${p[4]?'currentColor':'none'}"/>`;
-else if(t==='e')s+=`<ellipse cx="${p[1]}" cy="${-p[2]}" rx="${p[3]}" ry="${p[4]}" stroke-width="1.6" fill="${p[5]?'currentColor':'none'}"/>`;
-else s+=`<polygon points="${p[1]}" stroke-width="2"/>`;}
-return s+'</svg>';}
+/* Mettre true pour ouvrir toutes les cases (test). Laisser false en ligne. */
+const TEST_MODE=false;
 
-const SRC='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
+const DATA=JSON.parse(document.getElementById('data').textContent);
 const $=id=>document.getElementById(id);
+const RC=['#0085c7','#f4c300','#1b1b1b','#009f3d','#df0024'];
 const fmt=new Intl.DateTimeFormat('fr-FR',{timeZone:'Europe/Paris',year:'numeric',month:'numeric',day:'numeric'});
-function now(){const o={};fmt.formatToParts(new Date()).forEach(p=>o[p.type]=+p.value);return o;}
-function status(d){const n=now(),Y=DATA.year,M=DATA.month;if(n.year<Y||(n.year===Y&&n.month<M))return 'future';if(n.year>Y||n.year===Y&&n.month>M)return 'past';return n.day===d?'today':n.day<d?'future':'past';}
-const RC=['--r1','--r2','--r3','--r4','--r5'];
-const COLOR_NAMES=['Bleue','Jaune','Noire','Verte','Rouge'];
-const LEVELS=['Facile','Intermédiaire','Sportif','Dynamique','Tonique'];
-let owner=false,preview=false,artifact=null;
-let done={};try{done=JSON.parse(localStorage.getItem('jo-done')||'{}')}catch(e){}
-function toast(m){const t=$('toast');t.textContent=m;t.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>t.hidden=true,3200);}
-const MOIS='décembre';
+let done={};try{done=JSON.parse(localStorage.getItem('jo-photo-done')||'{}')}catch(e){}
+
+function now(){const o={};fmt.formatToParts(new Date()).forEach(x=>o[x.type]=+x.value);return o}
+
+/* 'today' = ouvrable, 'future' = pas encore, 'past' = jour passé */
+function status(day){
+  if(TEST_MODE)return 'today';
+  const n=now(),Y=DATA.year,M=DATA.month;
+  if(n.year<Y||(n.year===Y&&n.month<M))return 'future';
+  if(n.year>Y||n.month>M)return 'past';
+  return n.day===day?'today':(n.day<day?'future':'past');
+}
+
+function toast(msg){const t=$('toast');t.textContent=msg;t.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>t.hidden=true,3000)}
+
 function render(){
- $('today').textContent='Aujourd’hui : '+new Intl.DateTimeFormat('fr-FR',{timeZone:'Europe/Paris',weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(new Date());
- const g=$('grid');g.textContent='';
- DATA.activeDays.forEach(d=>{const i=d-1,st=status(d),[name,k]=SP[i];const b=document.createElement('button');b.type='button';b.className='case '+(st==='today'?'today':'locked');if(st==='today'||preview)b.classList.remove('locked');b.style.setProperty('--c','var('+RC[(d-1)%5]+')');b.innerHTML='<span class="num">'+d+'</span><span class="ico">'+svg(k)+'</span><span class="name">Défi mystère</span>';if(st==='today'){const t=document.createElement('span');t.className='tag';t.textContent='Aujourd’hui';b.appendChild(t);}if(done[d]){const o=document.createElement('span');o.className='ok';o.textContent='✓';b.appendChild(o);}b.setAttribute('aria-label','Case du '+d+' décembre');b.onclick=()=>open(d);g.appendChild(b);});}
-function open(d){const i=d-1,st=status(d);if(st!=='today'&&!preview){toast(st==='future'?'Patience ! Cette case s’ouvre le '+d+' '+MOIS+'.':'Cette case était à ouvrir le '+d+' '+MOIS+'.');return;}const p=$('panel');p.style.setProperty('--c','var('+RC[(d-1)%5]+')');p.textContent='';
- const ico=document.createElement('div');ico.className='ico';ico.innerHTML=svg(SP[i][1]);const h=document.createElement('h2');h.textContent='Sport mystère !';const dy=document.createElement('div');dy.className='day';dy.textContent='Défi du '+d+' '+MOIS+(st!=='today'?' (aperçu)':'');const prompt=document.createElement('p');prompt.textContent='Observe le dessin : quel sport est représenté ? Écris ta réponse ci-dessous.';const inp=document.createElement('input');inp.className='guess';inp.placeholder='Écris le nom du sport…';inp.setAttribute('aria-label','Nom du sport');const feedback=document.createElement('div');feedback.className='feedback';const check=document.createElement('button');check.type='button';check.className='b';check.textContent='Vérifier ma réponse';
- p.append(ico,h,dy,prompt,inp,feedback,check);let revealed=false;
- check.onclick=()=>{const answer=inp.value.trim().toLocaleLowerCase('fr').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[-']/g,' ').replace(/\s+/g,' ');const expected=SP[i][0].toLocaleLowerCase('fr').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[-']/g,' ').replace(/\s+/g,' ');if(answer===expected){feedback.textContent='Bravo ! Bonne réponse ! 🥇';feedback.style.color='var(--r4)';if(!revealed){revealed=true;const ex=document.createElement('div');const colorIndex=(d-1)%5;ex.innerHTML='<p><strong>Maintenant, relève le défi !</strong></p><span class="level '+(colorIndex===1?'yellow':'')+'" style="background:var(--c)">'+COLOR_NAMES[colorIndex]+' – '+LEVELS[colorIndex]+'</span><p>'+DATA.tasks[d]+'</p>';p.insertBefore(ex,check);check.textContent='✓ J’ai fait mon défi !';check.onclick=()=>{done[d]=1;try{localStorage.setItem('jo-done',JSON.stringify(done))}catch(e){}close();render();toast('Bravo, médaille d’or ! 🥇');};}}else{feedback.textContent='Ce n’est pas encore ça. Essaie encore !';feedback.style.color='var(--r5)';}};
- if(owner&&artifact){const editbtn=document.createElement('button');editbtn.type='button';editbtn.className='b alt';editbtn.textContent='✎ Modifier le défi';editbtn.onclick=()=>edit(d);p.appendChild(editbtn);}const closebtn=document.createElement('button');closebtn.type='button';closebtn.className='b alt';closebtn.textContent='Fermer';closebtn.onclick=close;p.appendChild(closebtn);$('modal').hidden=false;inp.focus();}
-function close(){$('modal').hidden=true;}
-function edit(d){const p=$('panel');p.textContent='';const h=document.createElement('h2');h.textContent='Consigne du '+d+' '+MOIS;const ta=document.createElement('textarea');ta.value=DATA.tasks[d]||'';const s=document.createElement('button');s.type='button';s.className='b';s.textContent='Enregistrer et publier';const c=document.createElement('button');c.type='button';c.className='b alt';c.textContent='Annuler';c.onclick=()=>open(d);s.onclick=async()=>{s.disabled=true;s.textContent='Publication…';DATA.tasks[d]=ta.value.trim();try{const json=JSON.stringify(DATA).replace(/</g,'\\u003c');const html=SRC.replace(/(<script type="application\/json" id="data">)[\s\S]*?(<\/script>)/,(m,a,b)=>a+json+b);await artifact.publish(html);}catch(e){s.disabled=false;s.textContent='Enregistrer et publier';toast('Échec de l’enregistrement, réessayez.');}};p.append(h,ta,document.createElement('br'),s,c);ta.focus();}
-$('modal').onclick=e=>{if(e.target.id==='modal')close();};document.addEventListener('keydown',e=>{if(e.key==='Escape')close();});$('prev').onchange=e=>{preview=e.target.checked;render();};render();
-(async()=>{try{const u=await claude.use('user');owner=u?(await u.isOwner()):false;artifact=await claude.use('artifact');}catch(e){}if(owner){$('bar').hidden=false;}})();
+  const g=$('grid');g.textContent='';
+  DATA.entries.forEach(entry=>{
+    const st=status(entry.day),b=document.createElement('button');
+    b.type='button';
+    b.className='case'+(st==='today'?' today':' locked');
+    b.style.setProperty('--c',RC[(entry.day-1)%5]);
+    b.setAttribute('aria-label','Case du '+entry.day+' décembre');
+    const n=document.createElement('span');n.className='num';n.textContent=entry.day;if((entry.day-1)%5===1)n.style.color='#0b2a4a';b.append(n);
+    if(st==='today'){const t=document.createElement('span');t.className='tag';t.textContent='Aujourd’hui';b.append(t)}
+    else{const l=document.createElement('span');l.className='lock';l.textContent='🔒';l.setAttribute('aria-hidden','true');b.append(l)}
+    if(done[entry.day]){const ok=document.createElement('span');ok.className='ok';ok.textContent='✓';b.append(ok)}
+    b.onclick=()=>{
+      if(st==='today')openEntry(entry);
+      else toast(st==='future'?'Patience ! Cette case s’ouvre le '+entry.day+' décembre.':'Cette case était à ouvrir le '+entry.day+' décembre.');
+    };
+    g.append(b);
+  });
+}
+
+const normalize=s=>s.toLocaleLowerCase('fr').normalize('NFD').replace(/[\u0300-\u036f]/g,'')
+  .replace(/[-’']/g,' ').replace(/\s+/g,' ').trim().replace(/^(le|la|les|l|du|de|des|un|une) /,'');
+
+const COLS=4,ROWS=3,TILES=COLS*ROWS,STEP=2;   /* 12 tuiles ; 2 visibles au départ ; +2 à chaque clic */
+
+function openEntry(entry){
+  const p=$('panel');p.textContent='';
+  p.style.setProperty('--c',RC[(entry.day-1)%5]);
+  const hasImg=!!entry.image;
+
+  const h=document.createElement('h2');h.textContent='Devinez le sport !';
+  const day=document.createElement('div');day.className='day';day.textContent='Case du '+entry.day+' décembre';
+  p.append(h,day);
+
+  let reveal=()=>{},revealAll=()=>{};
+  if(hasImg){
+    const box=document.createElement('div');box.className='photo-box';
+    box.tabIndex=0;box.setAttribute('role','button');box.setAttribute('aria-label','Dévoiler une partie de plus de la photo');
+    const img=document.createElement('img');img.alt='Photo à deviner';
+    const miss=document.createElement('div');miss.className='placeholder';miss.textContent='La photo n’a pas pu être chargée.';
+    img.onerror=()=>{box.classList.add('error');img.style.display='none'};
+    img.src=entry.image;
+    const 
+mask=document.createElement('div');mask.className='mask';
+    /* ordre de dévoilement : du centre vers les bords, avec un peu de hasard */
+    const order=[...Array(TILES).keys()].map(i=>{const c=i%COLS,r=Math.floor(i/COLS);return{i,d:Math.pow(c-1.5,2)+1.5*Math.pow(r-1,2)+Math.random()*1.4}}).sort((x,y)=>x.d-y.d).map(o=>o.i);
+    const tiles=[];for(let i=0;i<TILES;i++){const t=document.createElement('i');mask.append(t);tiles[i]=t}
+    const tap=document.createElement('div');tap.className='tap';tap.textContent='👆 Touche la photo pour en voir plus';
+    box.append(img,miss,mask,tap);
+    const counter=document.createElement('div');counter.className='counter';
+    const more=document.createElement('button');more.type='button';more.className='b alt';
+    let shown=0;
+    const upd=()=>{
+      counter.textContent='Partie dévoilée : '+Math.round(shown*100/TILES)+' %';
+      if(shown>=TILES){more.textContent='Photo entièrement dévoilée';more.disabled=true;box.classList.add('full');box.style.cursor='default'}
+      else more.textContent='Dévoiler plus de la photo';
+    };
+    reveal=(n)=>{for(let k=0;k<n&&shown<TILES;k++){tiles[order[shown]].classList.add('off');shown++}upd()};
+    revealAll=()=>reveal(TILES);
+    box.onclick=()=>reveal(STEP);
+    box.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();reveal(STEP)}};
+    more.onclick=()=>reveal(STEP);
+    p.append(box,counter,more);
+    reveal(STEP);
+  }else{
+    const clue=document.createElement('p');clue.textContent='Indice : '+(entry.clue||'devine le sport du jour !');p.append(clue);
+  }
+
+  /* Zone de réponse */
+  const zone=document.createElement('div');zone.className='answer-zone';
+  const guessBtn=document.createElement('button');guessBtn.type='button';guessBtn.className='b big';guessBtn.textContent='✏️ Je fais une proposition';
+  const form=document.createElement('div');form.hidden=true;
+  const lab=document.createElement('p');lab.textContent='À ton avis, quel est ce sport ?';
+  const inp=document.createElement('input');inp.className='guess';inp.placeholder='Écris le nom du sport…';inp.setAttribute('aria-label','Proposition du sport');
+  const check=document.createElement('button');check.type='button';check.className='b';check.textContent='Valider ma réponse';
+  const feedback=document.createElement('div');feedback.className='feedback';feedback.setAttribute('aria-live','polite');
+  form.append(lab,inp,check,feedback);
+  guessBtn.onclick=()=>{form.hidden=false;guessBtn.hidden=true;inp.focus()};
+  const challenge=document.createElement('div');challenge.hidden=true;
+
+  const validate=()=>{
+    const v=normalize(inp.value);
+    const good=[entry.sport,...(entry.answers||[])].some(a=>normalize(a)===v);
+    if(good){
+      feedback.textContent='Bravo ! C’est la bonne réponse : '+entry.sport+' ! 🎉';feedback.style.color='#009f3d';
+      lab.hidden=true;inp.hidden=true;check.hidden=true;revealAll();
+      const t=document.createElement('h2');t.textContent='Défi mystère !';
+      const c=document.createElement('p');c.textContent=entry.challenge;
+      const ok=document.createElement('button');ok.type='button';ok.className='b';ok.textContent='Défi réalisé !';
+      ok.onclick=()=>{done[entry.day]=true;try{localStorage.setItem('jo-photo-done',JSON.stringify(done))}catch(e){}closeModal();render();toast('Bravo ! Défi réussi ! 🥇')};
+      challenge.append(t,c,ok);challenge.hidden=false;
+    }else{
+      feedback.textContent='Pas tout à fait… Essaie encore !';feedback.style.color='#df0024';inp.select();
+    }
+  };
+  check.onclick=validate;
+  inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();validate()}});
+  zone.append(guessBtn,form,challenge);p.append(zone);
+
+  const closeBtn=document.createElement('button');closeBtn.type='button';closeBtn.className='b alt';closeBtn.textContent='Fermer';closeBtn.onclick=closeModal;
+  p.append(closeBtn);
+  $('modal').hidden=false;document.body.style.overflow='hidden';
+}
+
+function closeModal(){$('modal').hidden=true;document.body.style.overflow=''}
+$('modal').onclick=e=>{if(e.target.id==='modal')closeModal()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+render();
 </script>
 </body>
 </html>
